@@ -3,137 +3,463 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frosted — Winter Photo Booth</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
-:root{--ink:#19364b;--muted:#6f899b;--ice:#eaf6fc;--line:rgba(255,255,255,.72);--blue:#8fc8e5}
+
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% 0%,#fff 0,#eaf6fc 42%,#cde5f2 100%);font-family:'DM Sans',sans-serif;color:var(--ink);display:flex;justify-content:center;padding:28px 18px 42px}
+body{
+ margin:0;min-height:100vh;padding:28px 18px 40px;
+ background:linear-gradient(145deg,#f5fbff,#dceef8 55%,#c6e0ef);
+ color:#24445a;font-family:'DM Sans',sans-serif;
+ display:flex;justify-content:center
+}
 .shell{width:min(1120px,100%)}
-header{display:flex;align-items:center;justify-content:space-between;margin:0 auto 20px;gap:16px}
-.brand{display:flex;align-items:center;gap:12px}.flake{width:42px;height:42px;border-radius:15px;background:rgba(255,255,255,.68);border:1px solid white;display:grid;place-items:center;font-size:23px;box-shadow:0 8px 24px #8eb9cf30}
-h1{font:600 27px 'Playfair Display',serif;letter-spacing:.2px;margin:0}.sub{font-size:12px;color:var(--muted);letter-spacing:1.7px;text-transform:uppercase;margin-top:3px}
-.pill{border:1px solid #fff;background:#ffffff8a;border-radius:999px;padding:9px 14px;font-size:12px;color:#55758a;display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:#9bb6c4}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.flake{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;background:white;font-size:24px;box-shadow:0 4px 15px #759eb52c}
+h1{font:600 28px 'Playfair Display',serif;margin:0}
+.sub{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#7694a7;margin-top:4px}
+.pill{border-radius:30px;background:#ffffffb5;border:1px solid white;padding:9px 14px;font-size:11px;color:#658397}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d2a65f;margin-right:7px}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:18px;align-items:start}
-.stage-card,.panel{background:#ffffff70;border:1px solid #ffffffc9;border-radius:25px;box-shadow:0 18px 55px #719bb51c;backdrop-filter:blur(18px)}
+.stage-card,.panel{background:#ffffffa0;border:1px solid white;border-radius:23px;box-shadow:0 12px 35px #719bb51c}
 .stage-card{padding:12px}
-.stage{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:18px;background:linear-gradient(145deg,#b9d7e8,#e7f4fa);isolation:isolate}
+.stage{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:16px;background:#dcecf5}
 #video,#snow{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-#video{z-index:0}#snow{z-index:2;touch-action:none}
-.stage:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border:1px solid #ffffff9c;border-radius:18px;box-shadow:inset 0 0 55px #dff4ff50}
-.stage-label{position:absolute;z-index:4;top:17px;left:18px;color:#42657a;background:#ffffffa8;border:1px solid #fff;border-radius:30px;padding:7px 11px;font-size:11px;letter-spacing:.6px;backdrop-filter:blur(12px)}
-.hint{position:absolute;z-index:4;bottom:17px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#ffffffb8;border:1px solid #fff;border-radius:30px;padding:9px 14px;color:#52758a;font-size:12px;backdrop-filter:blur(12px);pointer-events:none}
-.side{display:grid;gap:14px}.panel{padding:18px}.panel h2{font:600 18px 'Playfair Display',serif;margin:0 0 12px}.panel p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+#video{z-index:0}
+#snow{z-index:2;touch-action:none}
+.stage-label{position:absolute;z-index:4;top:15px;left:16px;background:#ffffffc9;padding:8px 12px;border-radius:30px;font-size:10px;letter-spacing:1px;color:#52758a}
+.hint{position:absolute;z-index:4;bottom:15px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#ffffffd9;padding:9px 14px;border-radius:30px;font-size:11px;color:#52758a;pointer-events:none}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{font:600 12px 'DM Sans',sans-serif;border:0;border-radius:12px;padding:12px 14px;cursor:pointer;transition:.15s}
+button:hover{transform:translateY(-1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:#79b4d0;color:white;box-shadow:0 5px 15px #6ca9c533}
+.secondary{background:white;color:#52758a;border:1px solid #dcebf2}
+.soft{background:#e8f4fa;color:#52758a}
+.controls button{flex:1;min-width:95px}
+.side{display:grid;gap:14px}
+.panel{padding:18px}
+.panel h2{font:600 18px 'Playfair Display',serif;margin:0 0 10px}
+.panel p{font-size:12px;color:#718da0;line-height:1.7;margin:0}
 .actions{display:grid;gap:9px;margin-top:15px}
-button{font:600 13px 'DM Sans',sans-serif;border:0;border-radius:13px;padding:12px 14px;cursor:pointer;transition:transform .15s,filter .15s}
-button:hover{filter:brightness(.98);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.primary{background:linear-gradient(135deg,#5f9fbe,#8dc4dc);color:white;box-shadow:0 7px 18px #6ca9c533}.secondary{background:#fff;color:#52758a;border:1px solid #d9edf6}.soft{background:#e8f4fa;color:#52758a}
-.status{display:flex;align-items:center;gap:8px;font-size:11px;color:#6e8a9b;margin-top:12px}.status i{width:7px;height:7px;border-radius:50%;background:#d4a65b}.status.ready i{background:#79b89a}
-.controls-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.controls-row button{flex:1;min-width:100px}
-.tip{display:flex;gap:10px;align-items:flex-start;padding:11px;border-radius:14px;background:#edf7fb;color:#658397;font-size:11px;line-height:1.5;margin-top:13px}
-.preview{display:none;margin-top:13px}.preview img{width:100%;border-radius:13px;display:block;border:1px solid white}.preview a{display:block;text-align:center;text-decoration:none;margin-top:9px;color:#4f8eae;font-size:12px;font-weight:700}
-footer{text-align:center;color:#7894a5;font-size:11px;margin-top:17px}
-@media(max-width:760px){body{padding:18px 12px}.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.panel:first-child{grid-column:1/-1}h1{font-size:24px}.pill{font-size:10px}}
-@media(max-width:480px){.side{grid-template-columns:1fr}.panel:first-child{grid-column:auto}.hint{font-size:10px;padding:8px 10px}.stage{aspect-ratio:3/4}}
+.status{font-size:11px;color:#718da0;margin-top:12px}
+.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#d6a65c;margin-right:8px}
+.status.ready:before{background:#79b89a}
+.tip{margin-top:13px;padding:11px;border-radius:12px;background:#edf7fb;color:#69869a;font-size:11px;line-height:1.6}
+.preview{display:none;margin-top:14px}
+.preview img{width:100%;border-radius:12px}
+.preview a{display:block;text-align:center;margin-top:8px;color:#528eae;text-decoration:none;font-size:12px;font-weight:700}
+footer{text-align:center;font-size:11px;color:#7894a5;margin-top:18px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.panel:first-child{grid-column:1/-1}}
+@media(max-width:480px){.side{grid-template-columns:1fr}.panel:first-child{grid-column:auto}.stage{aspect-ratio:3/4}.hint{font-size:10px}}
 </style>
 </head>
 <body>
 <div class="shell">
+
 <header>
-  <div class="brand"><div class="flake">❄</div><div><h1>Frosted</h1><div class="sub">a little winter photo booth</div></div></div>
-  <div class="pill"><span class="dot" id="liveDot"></span><span id="topStatus">Camera not started</span></div>
+ <div class="brand">
+  <div class="flake">❄</div>
+  <div><h1>Frosted</h1><div class="sub">A little winter photo booth</div></div>
+ </div>
+ <div class="pill"><span class="dot" id="liveDot"></span><span id="topStatus">Camera not started</span></div>
 </header>
+
 <div class="layout">
-  <main class="stage-card">
-    <div class="stage" id="stage">
-      <video id="video" autoplay playsinline muted></video>
-      <canvas id="snow"></canvas>
-      <div class="stage-label">✧ YOUR WINTER MOMENT</div>
-      <div class="hint" id="hint">Start camera, then brush the snow away with your finger</div>
-    </div>
-    <div class="controls-row">
-      <button class="secondary" id="resetBtn">❄ Re-snow</button>
-      <button class="secondary" id="flipBtn">↔ Flip camera</button>
-      <button class="primary" id="snapBtn" disabled>♡ Take photo</button>
-    </div>
-    <div class="preview" id="preview"><img id="photo" alt="Your winter photo"><a id="download" download="my-frosted-photo.png">↓ Save your photo</a></div>
-  </main>
-  <aside class="side">
-    <section class="panel">
-      <h2>Step into the snow</h2>
-      <p>Let the camera see you, then use your index finger like a tiny window wiper. Wherever you trace, the frost melts away.</p>
-      <div class="actions"><button class="primary" id="startBtn">Enable my camera</button><button class="soft" id="mouseBtn">Use mouse / trackpad</button></div>
-      <div class="status" id="status"><i></i><span>Waiting for camera permission</span></div>
-      <div class="tip">✧ <span>For hand tracking, allow camera access and keep your hand visible. Your video is processed in this browser and is not uploaded.</span></div>
-    </section>
-    <section class="panel">
-      <h2>A little more magic</h2>
-      <p>Try drawing a heart, your initials, or a little snowflake. You can reset the frost as often as you like.</p>
-      <div class="actions"><button class="secondary" id="clearBtn">Clear all the snow</button></div>
-    </section>
-  </aside>
+ <main class="stage-card">
+  <div class="stage">
+   <video id="video" autoplay playsinline muted></video>
+   <canvas id="snow"></canvas>
+   <div class="stage-label">✧ YOUR WINTER MOMENT</div>
+   <div class="hint" id="hint">Brush the snow away with your finger</div>
+  </div>
+
+  <div class="controls">
+   <button class="secondary" id="resetBtn">❄ Re-snow</button>
+   <button class="secondary" id="flipBtn">↔ Flip camera</button>
+   <button class="primary" id="snapBtn" disabled>♡ Take photo</button>
+  </div>
+
+  <div class="preview" id="preview">
+   <img id="photo" alt="Your winter photo">
+   <a id="download" download="my-frosted-photo.png">↓ Save your photo</a>
+  </div>
+ </main>
+
+ <aside class="side">
+  <section class="panel">
+   <h2>Step into the snow</h2>
+   <p>Let the camera see you, then use your index finger like a little snow brush. Wherever you trace, the snow disappears.</p>
+   <div class="actions">
+    <button class="primary" id="startBtn">Enable my camera</button>
+    <button class="soft" id="mouseBtn">Use mouse / trackpad</button>
+   </div>
+   <div class="status" id="status">Waiting for camera permission</div>
+   <div class="tip">✧ Your camera stays on your device. Your video is not uploaded.</div>
+  </section>
+
+  <section class="panel">
+   <h2>A little more magic</h2>
+   <p>Try drawing a heart, your initials, or a little snowflake. You can reset the snow whenever you like.</p>
+   <div class="actions">
+    <button class="secondary" id="clearBtn">Clear all the snow</button>
+   </div>
+  </section>
+ </aside>
 </div>
 <footer>Made for cozy moments · Your camera stays on this device</footer>
 </div>
+
 <script type="module">
-import { FilesetResolver, HandLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm";
-const video=document.querySelector('#video'), canvas=document.querySelector('#snow'), ctx=canvas.getContext('2d');
-const startBtn=document.querySelector('#startBtn'), snapBtn=document.querySelector('#snapBtn'), statusEl=document.querySelector('#status'), topStatus=document.querySelector('#topStatus'), hint=document.querySelector('#hint');
-let stream=null, landmarker=null, running=false, lastVideoTime=-1, mouseMode=false, mirrored=true, lastPoint=null, handReady=false;
-let width=960,height=720;
-function setStatus(msg,ready=false){statusEl.querySelector('span').textContent=msg;statusEl.classList.toggle('ready',ready);topStatus.textContent=ready?'Camera ready':msg;document.querySelector('#liveDot').style.background=ready?'#79b89a':'#d4a65b'}
-function sizeCanvas(){const r=canvas.getBoundingClientRect();const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);width=r.width;height=r.height;drawSnow()}
+import {FilesetResolver,HandLandmarker}
+from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm";
+
+const video=document.getElementById('video');
+const canvas=document.getElementById('snow');
+const ctx=canvas.getContext('2d');
+
+let stream=null,landmarker=null,running=false;
+let lastVideoTime=-1,lastPoint=null;
+let mirrored=true,mouseMode=false;
+let width=900,height=675;
+let smoothPoint=null;
+
+const statusEl=document.getElementById('status');
+const topStatus=document.getElementById('topStatus');
+const hint=document.getElementById('hint');
+
+function setStatus(message,ready=false){
+ statusEl.textContent=message;
+ statusEl.classList.toggle('ready',ready);
+ topStatus.textContent=ready?'Camera ready':message;
+ document.getElementById('liveDot').style.background=ready?'#79b89a':'#d2a65f';
+}
+
+function resizeCanvas(){
+ const rect=canvas.getBoundingClientRect();
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ canvas.width=Math.round(rect.width*dpr);
+ canvas.height=Math.round(rect.height*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ width=rect.width;height=rect.height;
+ drawSnow();
+}
+
+// Creates a natural-looking snowy surface with irregular powder,
+// small crystals, soft snow clumps, and subtle shadows.
 function drawSnow(){
- const w=width,h=height;ctx.save();ctx.globalCompositeOperation='source-over';
- const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,'rgba(239,250,255,.97)');g.addColorStop(.48,'rgba(210,234,247,.94)');g.addColorStop(1,'rgba(239,249,253,.98)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
- for(let i=0;i<90;i++){let x=(i*137.5)%w,y=(i*83.7)%h,r=1+(i%4)*.65;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${.28+(i%5)*.1})`;ctx.fill()}
- for(let i=0;i<24;i++){let x=(i*197+37)%w,y=(i*113+19)%h,r=8+(i%4)*5;let rg=ctx.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,'rgba(255,255,255,.28)');rg.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=rg;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+ const w=width,h=height;
+ ctx.clearRect(0,0,w,h);
+
+ // Base layer of white snow.
+ const base=ctx.createLinearGradient(0,0,w,h);
+ base.addColorStop(0,'#f8fcff');
+ base.addColorStop(.35,'#eaf5fb');
+ base.addColorStop(.7,'#f5faff');
+ base.addColorStop(1,'#e5f1f8');
+ ctx.fillStyle=base;
+ ctx.fillRect(0,0,w,h);
+
+ // Soft irregular powder formations.
+ let seed=9271;
+ function rand(){
+  seed=(seed*16807)%2147483647;
+  return (seed-1)/2147483646;
+ }
+
+ for(let i=0;i<180;i++){
+  const x=rand()*w,y=rand()*h;
+  const r=8+rand()*38;
+  const g=ctx.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,`rgba(255,255,255,${.18+rand()*.25})`);
+  g.addColorStop(.65,'rgba(255,255,255,.1)');
+  g.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=g;
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.fill();
+ }
+
+ // Fine powder grains.
+ for(let i=0;i<2600;i++){
+  const x=rand()*w,y=rand()*h;
+  const r=.3+rand()*1.3;
+  const light=rand()>.45;
+  ctx.fillStyle=light
+   ?`rgba(255,255,255,${.25+rand()*.45})`
+   :`rgba(153,190,211,${.08+rand()*.12})`;
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.fill();
+ }
+
+ // Larger snow crystals.
+ for(let i=0;i<110;i++){
+  const x=rand()*w,y=rand()*h;
+  const r=1+rand()*2.5;
+  ctx.fillStyle=`rgba(255,255,255,${.55+rand()*.4})`;
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.fill();
+ }
+
+ // Tiny snowflake shapes.
+ for(let i=0;i<35;i++){
+  const x=rand()*w,y=rand()*h,s=2+rand()*4;
+  ctx.strokeStyle='rgba(255,255,255,.8)';
+  ctx.lineWidth=.8;
+  ctx.beginPath();
+  ctx.moveTo(x-s,y);ctx.lineTo(x+s,y);
+  ctx.moveTo(x,y-s);ctx.lineTo(x,y+s);
+  ctx.moveTo(x-s*.7,y-s*.7);ctx.lineTo(x+s*.7,y+s*.7);
+  ctx.moveTo(x-s*.7,y+s*.7);ctx.lineTo(x+s*.7,y-s*.7);
+  ctx.stroke();
+ }
+}
+
+function eraseAt(x,y,r=38){
+ ctx.save();
+ ctx.globalCompositeOperation='destination-out';
+
+ // Soft-edged brush makes the snow look naturally brushed away.
+ const gradient=ctx.createRadialGradient(x,y,r*.08,x,y,r);
+ gradient.addColorStop(0,'rgba(0,0,0,1)');
+ gradient.addColorStop(.65,'rgba(0,0,0,.98)');
+ gradient.addColorStop(.88,'rgba(0,0,0,.65)');
+ gradient.addColorStop(1,'rgba(0,0,0,0)');
+
+ ctx.fillStyle=gradient;
+ ctx.beginPath();
+ ctx.arc(x,y,r,0,Math.PI*2);
+ ctx.fill();
  ctx.restore();
 }
-function eraseAt(x,y,r=34){ctx.save();ctx.globalCompositeOperation='destination-out';const grad=ctx.createRadialGradient(x,y,2,x,y,r);grad.addColorStop(0,'rgba(0,0,0,1)');grad.addColorStop(.72,'rgba(0,0,0,.96)');grad.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=grad;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.restore()}
-function pointFromLandmark(lm){let x=lm.x*width;if(mirrored)x=width-x;return{x,y:lm.y*height}}
-function processHand(result){
- if(!result.landmarks?.length){lastPoint=null;return}
- const lm=result.landmarks[0][8],p=pointFromLandmark(lm);
- if(lastPoint){const dx=p.x-lastPoint.x,dy=p.y-lastPoint.y,dist=Math.hypot(dx,dy),steps=Math.max(1,Math.ceil(dist/12));for(let i=0;i<=steps;i++){const t=i/steps;eraseAt(lastPoint.x+dx*t,lastPoint.y+dy*t,32)}}
- else eraseAt(p.x,p.y,32);
- lastPoint=p;
+
+function eraseBetween(a,b,r=38){
+ const dx=b.x-a.x,dy=b.y-a.y;
+ const distance=Math.hypot(dx,dy);
+ const steps=Math.max(1,Math.ceil(distance/7));
+
+ for(let i=0;i<=steps;i++){
+  const t=i/steps;
+  eraseAt(a.x+dx*t,a.y+dy*t,r);
+ }
 }
-async function initHand(){
+
+// IMPORTANT: The video AND canvas are both mirrored with CSS.
+// Therefore, raw camera landmark x coordinates are already correct
+// for drawing onto the mirrored canvas. Do not flip them again.
+function handPosition(landmark){
+ return {
+  x:landmark.x*width,
+  y:landmark.y*height
+ };
+}
+
+function processHand(result){
+ if(!result.landmarks||!result.landmarks.length){
+  lastPoint=null;
+  smoothPoint=null;
+  return;
+ }
+
+ const hand=result.landmarks[0];
+
+ // Index fingertip is landmark 8.
+ const tip=hand[8];
+ const next=handPosition(tip);
+
+ // Exponential smoothing reduces small tracking jitters.
+ if(!smoothPoint){
+  smoothPoint=next;
+ }else{
+  const smoothing=.42;
+  smoothPoint={
+   x:smoothPoint.x+(next.x-smoothPoint.x)*smoothing,
+   y:smoothPoint.y+(next.y-smoothPoint.y)*smoothing
+  };
+ }
+
+ if(lastPoint){
+  eraseBetween(lastPoint,smoothPoint,39);
+ }else{
+  eraseAt(smoothPoint.x,smoothPoint.y,39);
+ }
+
+ lastPoint={...smoothPoint};
+}
+
+async function initializeHandTracking(){
  try{
   setStatus('Loading hand tracking…');
-  const vision=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
-  landmarker=await HandLandmarker.createFromOptions(vision,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:'GPU'},runningMode:'VIDEO',numHands:1});
-  handReady=true;setStatus('Hand tracking ready — show your hand',true);hint.textContent='Show your index finger and brush the frost away';
- }catch(e){console.warn(e);setStatus('Camera ready · use mouse if tracking fails',true);hint.textContent='Hand tracking unavailable — use your mouse or trackpad'}
+
+  const vision=await FilesetResolver.forVisionTasks(
+   'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+  );
+
+  landmarker=await HandLandmarker.createFromOptions(vision,{
+   baseOptions:{
+    modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',
+    delegate:'GPU'
+   },
+   runningMode:'VIDEO',
+   numHands:1,
+   minHandDetectionConfidence:.55,
+   minHandPresenceConfidence:.55,
+   minTrackingConfidence:.55
+  });
+
+  setStatus('Hand tracking ready — show your hand',true);
+  hint.textContent='Move your index finger through the snow';
+ }catch(error){
+  console.error(error);
+  setStatus('Camera ready — use mouse if needed',true);
+  hint.textContent='Hand tracking unavailable — use your mouse';
+ }
 }
+
 async function startCamera(){
  try{
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false});
-  video.srcObject=stream;await video.play();snapBtn.disabled=false;startBtn.disabled=true;setStatus('Camera connected — loading hand tracking',true);sizeCanvas();await initHand();running=true;requestAnimationFrame(loop);
- }catch(e){setStatus(e.name==='NotAllowedError'?'Camera permission was blocked':'Could not start camera');hint.textContent='Allow camera access in your browser to begin'}
+  stream=await navigator.mediaDevices.getUserMedia({
+   video:{
+    facingMode:'user',
+    width:{ideal:1280},
+    height:{ideal:960},
+    frameRate:{ideal:30}
+   },
+   audio:false
+  });
+
+  video.srcObject=stream;
+  await video.play();
+
+  resizeCanvas();
+  document.getElementById('snapBtn').disabled=false;
+  document.getElementById('startBtn').disabled=true;
+
+  await initializeHandTracking();
+
+  running=true;
+  requestAnimationFrame(trackLoop);
+ }catch(error){
+  console.error(error);
+  setStatus(error.name==='NotAllowedError'
+   ?'Camera permission was blocked'
+   :'Could not start camera');
+ }
 }
-function loop(){
+
+function trackLoop(){
  if(!running)return;
- if(landmarker&&video.readyState>=2&&video.currentTime!==lastVideoTime){lastVideoTime=video.currentTime;try{const result=landmarker.detectForVideo(video,performance.now());processHand(result)}catch(e){console.warn(e)}}
- requestAnimationFrame(loop)
+
+ if(landmarker&&video.readyState>=2&&video.currentTime!==lastVideoTime){
+  lastVideoTime=video.currentTime;
+  try{
+   const result=landmarker.detectForVideo(video,performance.now());
+   processHand(result);
+  }catch(error){console.warn(error)}
+ }
+
+ requestAnimationFrame(trackLoop);
 }
-startBtn.addEventListener('click',startCamera);
-document.querySelector('#resetBtn').addEventListener('click',()=>{drawSnow();lastPoint=null;document.querySelector('#preview').style.display='none'});
-document.querySelector('#clearBtn').addEventListener('click',()=>{ctx.clearRect(0,0,width,height);lastPoint=null;hint.textContent='The frost has melted — take your photo!'});
-document.querySelector('#flipBtn').addEventListener('click',()=>{mirrored=!mirrored;video.style.transform=mirrored?'scaleX(-1)':'scaleX(1)'});
-document.querySelector('#mouseBtn').addEventListener('click',()=>{mouseMode=!mouseMode;hint.textContent=mouseMode?'Move your mouse or trackpad over the snow to clear it':'Show your index finger to clear the snow';document.querySelector('#mouseBtn').textContent=mouseMode?'Mouse mode: on ✓':'Use mouse / trackpad'});
-function pointer(e){if(!mouseMode)return;const r=canvas.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;if(e.buttons||e.type==='pointerdown'){if(lastPoint){const d=Math.hypot(x-lastPoint.x,y-lastPoint.y),n=Math.max(1,Math.ceil(d/12));for(let i=0;i<=n;i++){const t=i/n;eraseAt(lastPoint.x+(x-lastPoint.x)*t,lastPoint.y+(y-lastPoint.y)*t,35)}}else eraseAt(x,y,35);lastPoint={x,y}}}
-canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pointer(e)});canvas.addEventListener('pointermove',pointer);canvas.addEventListener('pointerup',()=>lastPoint=null);canvas.addEventListener('pointerleave',()=>lastPoint=null);
-snapBtn.addEventListener('click',()=>{
- const out=document.createElement('canvas');out.width=video.videoWidth||960;out.height=video.videoHeight||720;const o=out.getContext('2d');
- if(mirrored){o.translate(out.width,0);o.scale(-1,1)}o.drawImage(video,0,0,out.width,out.height);o.setTransform(1,0,0,1,0,0);
- o.drawImage(canvas,0,0,out.width,out.height);
- const url=out.toDataURL('image/png');document.querySelector('#photo').src=url;const a=document.querySelector('#download');a.href=url;document.querySelector('#preview').style.display='block';hint.textContent='Your winter moment is captured ♡';
+
+document.getElementById('startBtn').addEventListener('click',startCamera);
+
+document.getElementById('resetBtn').addEventListener('click',()=>{
+ drawSnow();
+ lastPoint=null;
+ smoothPoint=null;
+ document.getElementById('preview').style.display='none';
+ hint.textContent='Brush the snow away with your finger';
 });
-window.addEventListener('resize',()=>{const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;old.getContext('2d').drawImage(canvas,0,0);sizeCanvas();ctx.drawImage(old,0,0,old.width,old.height,0,0,width,height)});
-sizeCanvas();
+
+document.getElementById('clearBtn').addEventListener('click',()=>{
+ ctx.clearRect(0,0,width,height);
+ lastPoint=null;
+ smoothPoint=null;
+ hint.textContent='The snow has melted — take your photo!';
+});
+
+document.getElementById('flipBtn').addEventListener('click',()=>{
+ mirrored=!mirrored;
+ video.style.transform=mirrored?'scaleX(-1)':'scaleX(1)';
+ canvas.style.transform=mirrored?'scaleX(-1)':'scaleX(1)';
+});
+
+// Mouse and trackpad fallback.
+document.getElementById('mouseBtn').addEventListener('click',()=>{
+ mouseMode=!mouseMode;
+ lastPoint=null;
+ document.getElementById('mouseBtn').textContent=
+  mouseMode?'Mouse mode: on ✓':'Use mouse / trackpad';
+ hint.textContent=mouseMode
+  ?'Click and drag to brush away the snow'
+  :'Move your index finger to brush away the snow';
+});
+
+function mousePosition(event){
+ const rect=canvas.getBoundingClientRect();
+
+ // Invert the pointer coordinate when the canvas is mirrored.
+ const x=mirrored?rect.right-event.clientX:event.clientX-rect.left;
+ const y=event.clientY-rect.top;
+
+ return {x,y};
+}
+
+canvas.addEventListener('pointerdown',event=>{
+ if(!mouseMode)return;
+ canvas.setPointerCapture(event.pointerId);
+ lastPoint=mousePosition(event);
+ eraseAt(lastPoint.x,lastPoint.y,42);
+});
+
+canvas.addEventListener('pointermove',event=>{
+ if(!mouseMode||!event.buttons)return;
+ const next=mousePosition(event);
+ if(lastPoint)eraseBetween(lastPoint,next,42);
+ lastPoint=next;
+});
+
+canvas.addEventListener('pointerup',()=>lastPoint=null);
+canvas.addEventListener('pointercancel',()=>lastPoint=null);
+canvas.addEventListener('pointerleave',()=>lastPoint=null);
+
+// Capture the actual visible result.
+document.getElementById('snapBtn').addEventListener('click',()=>{
+ const output=document.createElement('canvas');
+ output.width=video.videoWidth||960;
+ output.height=video.videoHeight||720;
+
+ const out=output.getContext('2d');
+
+ if(mirrored){
+  out.translate(output.width,0);
+  out.scale(-1,1);
+ }
+
+ out.drawImage(video,0,0,output.width,output.height);
+ out.setTransform(1,0,0,1,0,0);
+ out.drawImage(canvas,0,0,output.width,output.height);
+
+ const url=output.toDataURL('image/png');
+ document.getElementById('photo').src=url;
+
+ const download=document.getElementById('download');
+ download.href=url;
+
+ document.getElementById('preview').style.display='block';
+ hint.textContent='Your winter moment is captured ♡';
+});
+
+window.addEventListener('resize',()=>{
+ resizeCanvas();
+});
+
+resizeCanvas();
 </script>
 </body>
 </html>
